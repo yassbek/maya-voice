@@ -10,10 +10,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // HIER DEINE FARBE HINZUFÜGEN
-        brand: '#D4AE36',
+        // Hauptfarbe Weinrot
+        brand: '#800020', // klassisches Weinrot
 
-        // Bestehende Farben bleiben unberührt
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
@@ -25,34 +24,34 @@ const config: Config = {
           foreground: 'hsl(var(--popover-foreground))'
         },
         primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))'
+          DEFAULT: '#800020',       // Weinrot
+          foreground: '#ffffff'     // Weißer Text auf Weinrot
         },
         secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))'
+          DEFAULT: '#A0525C',       // helleres Weinrot
+          foreground: '#ffffff'
         },
         muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))'
+          DEFAULT: '#D3B6B6',       // sehr heller Rot-Ton für Hintergründe
+          foreground: '#4A2F2F'     // dunkler Text
         },
         accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))'
+          DEFAULT: '#B22222',       // Feuerrot/kräftiges Weinrot für Akzente
+          foreground: '#ffffff'
         },
         destructive: {
-          DEFAULT: 'hsl(var(--destructive))',
-          foreground: 'hsl(var(--destructive-foreground))'
+          DEFAULT: '#8B0000',       // dunkles Rot für Warnungen
+          foreground: '#ffffff'
         },
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
+        border: '#A0525C',
+        input: '#A0525C',
+        ring: '#800020',
         chart: {
-          '1': 'hsl(var(--chart-1))',
-          '2': 'hsl(var(--chart-2))',
-          '3': 'hsl(var(--chart-3))',
-          '4': 'hsl(var(--chart-4))',
-          '5': 'hsl(var(--chart-5))'
+          '1': '#800020',
+          '2': '#A0525C',
+          '3': '#B22222',
+          '4': '#D3B6B6',
+          '5': '#4A2F2F'
         }
       },
       borderRadius: {

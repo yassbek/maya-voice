@@ -7,132 +7,108 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Checkbox } from "@/components/ui/checkbox"
-import { CheckCircle, Lightbulb, Target, Users, Cog, ArrowRight, Info } from "lucide-react"
+
+// Icons
+import {
+  CheckCircle,
+  Lightbulb,
+  Target,
+  Users,
+  Cog,
+  ArrowRight,
+  Info,
+  type Icon as LucideIcon,
+} from "lucide-react"
+
+// Config
+import preparationText, { IconKey } from "@/app/config/preparationText"
+
+const iconRegistry: Record<IconKey, LucideIcon> = {
+  Cog,
+  Users,
+  Target,
+  Lightbulb,
+  ArrowRight,
+  Info,
+  CheckCircle,
+}
 
 export default function PreparationPage() {
   const router = useRouter()
-  const searchParams = useSearchParams();
+  const searchParams = useSearchParams()
   const [checkedItems, setCheckedItems] = useState<Record<number, boolean>>({})
   const [isReady, setIsReady] = useState(false)
-
-  // ... (restlicher Code bleibt unverändert)
-  const readinessAreas = [
-    {
-      icon: Cog,
-      title: "Technologie-Reife",
-      description: "Eure Produktentwicklung und technische Reife",
-      topics: [
-        "Aktueller Entwicklungsstand (MVP, Prototyp, marktreif)",
-        "Technische Hürden und wie ihr sie gemeistert habt",
-        "Skalierbarkeit eurer technischen Lösung",
-        "Geistiges Eigentum und Patente",
-      ],
-    },
-    {
-      icon: Users,
-      title: "Team & Organisation",
-      description: "Eure Teamzusammensetzung und Organisationsstruktur",
-      topics: [
-        "Teamaufstellung und Kernkompetenzen",
-        "Bisherige Erfahrung und Erfolge",
-        "Rollenverteilung und wie ihr Entscheidungen trefft",
-        "Unternehmenskultur und gemeinsame Werte",
-      ],
-    },
-    {
-      icon: Target,
-      title: "Impact-Reife",
-      description: "Eure sozialen und ökologischen Wirkungsziele",
-      topics: [
-        "Klare Impact-Mission und Wirkungslogik (Theory of Change)",
-        "Zielgruppen und Validierung des Problems",
-        "Wirkungsmessung und KPIs",
-        "Bezug zu den UN SDGs oder ähnlichen Rahmenwerken",
-      ],
-    },
-  ]
-
-  const preparationChecklist = [
-    "Ich habe unsere Mission und Wirkungsziele verinnerlicht",
-    "Ich kann unseren aktuellen Entwicklungsstand klar erklären",
-    "Ich kenne die Stärken und Schwächen unseres Teams",
-    "Ich habe über unseren Zielmarkt und unsere Zielgruppen nachgedacht",
-    "Ich kann unser Geschäftsmodell und unsere Einnahmequellen besprechen",
-    "Ich habe mir unsere Wettbewerbsvorteile überlegt",
-    "Ich bin bereit, über gemeisterte Herausforderungen zu sprechen",
-  ]
 
   const handleCheckboxChange = (index: number, checked: boolean) => {
     const newCheckedItems = { ...checkedItems, [index]: checked }
     setCheckedItems(newCheckedItems)
-    const allChecked = preparationChecklist.every((_, i) => newCheckedItems[i])
+    const allChecked = preparationText.checklistCard.items.every((_, i) => newCheckedItems[i])
     setIsReady(allChecked)
   }
-  
-  const handleStartInterview = () => {
-    const params = new URLSearchParams(searchParams);
-    router.push(`/interview?${params.toString()}`);
-  }
 
+  const handleStartInterview = () => {
+    const params = new URLSearchParams(searchParams)
+    router.push(`/interview?${params.toString()}`)
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <header className="bg-white border-b border-gray-200">
-        {/* --- ANPASSUNG 1: Breiterer Container, um alles nach links zu rücken --- */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
-            {/* --- ANPASSUNG 2: Größerer Abstand zwischen Logo und Text --- */}
             <div className="flex items-center space-x-5">
-              {/* --- ANPASSUNG 3: Größerer Container und größeres Logo-Bild --- */}
               <div className="w-16 h-16 bg-brand rounded-lg flex items-center justify-center">
-                <Image 
-                  src="/impactfactory_logo.png" 
-                  alt="Impact Factory Logo" 
-                  width={48} 
+                <Image
+                  src="/impactfactory_logo.png"
+                  alt={preparationText.header.logoAlt}
+                  width={48}
                   height={48}
                 />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">Interview-Vorbereitung</h1>
-                <p className="text-gray-600">Mach dich bereit für dein KI-Interview</p>
+                <h1 className="text-2xl font-bold text-gray-900">{preparationText.header.title}</h1>
+                <p className="text-gray-600">{preparationText.header.subtitle}</p>
               </div>
             </div>
             <Badge variant="outline" className="border-brand text-brand">
-              Schritt 2 von 4
+              {preparationText.header.stepBadge}
             </Badge>
           </div>
         </div>
       </header>
 
-      {/* Hauptinhalt: ebenfalls breiter gemacht für einheitliches Layout */}
+      {/* Main */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Einleitung */}
+        {/* Intro Card */}
         <Card className="mb-8">
           <CardHeader>
             <CardTitle className="flex items-center space-x-2">
-              <Lightbulb className="w-5 h-5 text-brand" />
-              <span>Über das Interview</span>
+              {(() => {
+                const Icon = iconRegistry.Lightbulb
+                return <Icon className="w-5 h-5 text-brand" />
+              })()}
+              <span>{preparationText.introCard.title}</span>
             </CardTitle>
-            <CardDescription>
-              Unser KI-Interviewer bewertet dein Startup in drei Kernbereichen.
-            </CardDescription>
+            <CardDescription>{preparationText.introCard.description}</CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-gray-700 mb-4">
-              In unserem Bewerbungsprozess wollen wir verstehen, wie startklar dein Startup in den Bereichen Technologie, Team & Organisation und Impact ist. Das KI-gestützte Gespräch hilft uns dabei, eure Reife und euer Potenzial einzuschätzen.
-            </p>
+            <div className="text-gray-700 mb-4">
+              {/* Optional: zusätzlicher Fließtext könnte hier aus der Config kommen */}
+            </div>
 
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
               <div className="flex items-start space-x-3">
-                <Info className="w-5 h-5 text-blue-600 mt-0.5" />
+                {(() => {
+                  const Icon = iconRegistry.Info
+                  return <Icon className="w-5 h-5 text-blue-600 mt-0.5" />
+                })()}
                 <div>
-                  <h4 className="font-medium text-blue-900 mb-2">Format des Interviews</h4>
+                  <h4 className="font-medium text-blue-900 mb-2">{preparationText.introCard.infoBox.title}</h4>
                   <ul className="text-sm text-blue-800 space-y-1">
-                    <li>• Dauer: 15-20 Minuten</li>
-                    <li>• Format: Videogespräch mit einem KI-Agenten</li>
-                    <li>• Sprache: Deutsch oder Englisch (deine Wahl)</li>
-                    <li>• Aufzeichnung: Das Gespräch wird zur Auswertung aufgezeichnet</li>
+                    {preparationText.introCard.infoBox.bullets.map((b, i) => (
+                      <li key={i}>• {b}</li>
+                    ))}
                   </ul>
                 </div>
               </div>
@@ -140,12 +116,12 @@ export default function PreparationPage() {
           </CardContent>
         </Card>
 
-        {/* Themenbereiche */}
+        {/* Areas */}
         <div className="mb-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-6">Worüber wir sprechen</h2>
+          <h2 className="text-xl font-bold text-gray-900 mb-6">{preparationText.areasTitle}</h2>
           <div className="grid lg:grid-cols-3 gap-6">
-            {readinessAreas.map((area, index) => {
-              const Icon = area.icon
+            {preparationText.areas.map((area, index) => {
+              const Icon = iconRegistry[area.icon]
               return (
                 <Card key={index}>
                   <CardHeader>
@@ -161,7 +137,7 @@ export default function PreparationPage() {
                     <div className="space-y-2">
                       {area.topics.map((topic, topicIndex) => (
                         <div key={topicIndex} className="flex items-start space-x-2">
-                          <div className="w-1.5 h-1.5 bg-brand rounded-full mt-2 flex-shrink-0"></div>
+                          <div className="w-1.5 h-1.5 bg-brand rounded-full mt-2 flex-shrink-0" />
                           <p className="text-sm text-gray-700">{topic}</p>
                         </div>
                       ))}
@@ -173,15 +149,15 @@ export default function PreparationPage() {
           </div>
         </div>
 
-        {/* Vorbereitungs-Checkliste */}
+        {/* Checklist */}
         <Card className="mb-8">
           <CardHeader>
-            <CardTitle>Vorbereitungs-Checkliste</CardTitle>
-            <CardDescription>Geh diese Punkte durch, um sicherzustellen, dass du startklar bist.</CardDescription>
+            <CardTitle>{preparationText.checklistCard.title}</CardTitle>
+            <CardDescription>{preparationText.checklistCard.description}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {preparationChecklist.map((item, index) => (
+              {preparationText.checklistCard.items.map((item, index) => (
                 <div key={index} className="flex items-start space-x-3">
                   <Checkbox
                     id={`checklist-${index}`}
@@ -192,9 +168,7 @@ export default function PreparationPage() {
                   <label
                     htmlFor={`checklist-${index}`}
                     className={`text-sm cursor-pointer ${
-                      checkedItems[index]
-                        ? "text-gray-900 line-through decoration-brand"
-                        : "text-gray-700"
+                      checkedItems[index] ? "text-gray-900 line-through decoration-brand" : "text-gray-700"
                     }`}
                   >
                     {item}
@@ -206,17 +180,20 @@ export default function PreparationPage() {
             {isReady && (
               <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
                 <div className="flex items-center space-x-2">
-                  <CheckCircle className="w-5 h-5 text-green-600" />
-                  <p className="font-medium text-green-900">Du bist startklar!</p>
+                  {(() => {
+                    const Icon = iconRegistry.CheckCircle
+                    return <Icon className="w-5 h-5 text-green-600" />
+                  })()}
+                  <p className="font-medium text-green-900">{preparationText.checklistCard.readyBanner.title}</p>
                 </div>
                 <p className="text-sm text-green-700 mt-1">
-                  Alle Punkte der Checkliste sind erledigt. Du kannst jetzt dein Interview starten.
+                  {preparationText.checklistCard.readyBanner.description}
                 </p>
               </div>
             )}
           </CardContent>
         </Card>
-        
+
         {/* Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
           <Button
@@ -225,11 +202,14 @@ export default function PreparationPage() {
             className="bg-brand hover:bg-brand/90 text-black font-medium px-8 py-3 disabled:bg-gray-300 disabled:cursor-not-allowed"
             size="lg"
           >
-            Interview starten
-            <ArrowRight className="w-4 h-4 ml-2" />
+            {preparationText.buttons.start}
+            {(() => {
+              const Icon = iconRegistry.ArrowRight
+              return <Icon className="w-4 h-4 ml-2" />
+            })()}
           </Button>
           <Button variant="outline" onClick={() => router.push("/")} size="lg">
-            Zurück zur Übersicht
+            {preparationText.buttons.back}
           </Button>
         </div>
       </main>
