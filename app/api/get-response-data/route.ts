@@ -29,7 +29,7 @@ export async function GET(req: NextRequest) {
     // Bei Erfolg senden wir die gefundenen Daten zurück an das Frontend.
     return NextResponse.json(sessionData, { status: 200 });
 
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Fehler beim Abrufen der Bewerbungsdaten:", error);
     return NextResponse.json({ message: "Interner Serverfehler" }, { status: 500 });
   }

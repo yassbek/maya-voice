@@ -24,6 +24,20 @@ type Schema = {
     created_at?: string;
     application_id?: string | null;
   }[];
+  development_collection: {
+    id: string;
+    bewertung_1: number;
+    bewertung_2: number;
+    bewertung_3: number;
+    bewertung_4: number;
+    bewertung_5: number;
+    bewertung_6: number;
+    ai_verbesserung_1: string;
+    ai_verbesserung_2: string;
+    ai_verbesserung_3: string;
+    transcript: unknown;
+    created_at?: string;
+  }[];
 };
 
 const directusUrl = process.env.DIRECTUS_URL;

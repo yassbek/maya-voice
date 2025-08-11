@@ -17,7 +17,7 @@ import {
   Users,
   Cog,
   Target,
-  type Icon as LucideIcon,
+  type LucideIcon,
 } from "lucide-react"
 
 // Config

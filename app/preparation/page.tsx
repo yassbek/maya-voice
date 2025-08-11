@@ -17,7 +17,7 @@ import {
   Cog,
   ArrowRight,
   Info,
-  type Icon as LucideIcon,
+  type LucideIcon,
 } from "lucide-react"
 
 // Config

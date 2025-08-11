@@ -55,10 +55,12 @@ export async function POST(req: NextRequest) {
       { status: 201 }
     );
 
-  } catch (error: any) {
+  } catch (error: unknown) {
+    // Ensure we don't violate no-explicit-any and still log a useful error message
+    const message = error instanceof Error ? error.message : String(error);
     console.error("Error in /api/analyze-transcript:", error);
     return NextResponse.json(
-      { message: `Internal server error: ${error.message}` },
+      { message: `Internal server error: ${message}` },
       { status: 500 }
     );
   }

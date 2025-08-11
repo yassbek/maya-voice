@@ -53,10 +53,14 @@ export async function POST(req: NextRequest) {
       { status: 201 } // 201 "Created" ist der korrekte Statuscode
     );
 
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error in /api/create-application:", error);
-    // More detailed dev message
-    const errorMessage = error.errors?.[0]?.message || 'Internal server error';
+    // More detailed dev message while being type-safe
+    let errorMessage = 'Internal server error';
+    if (error && typeof error === 'object') {
+      const maybeAny = error as { errors?: Array<{ message?: string }> };
+      errorMessage = maybeAny.errors?.[0]?.message || errorMessage;
+    }
     return NextResponse.json({ message: errorMessage }, { status: 500 });
   }
 }

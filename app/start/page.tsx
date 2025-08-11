@@ -4,7 +4,6 @@ import Image from "next/image"
 import { useSearchParams, useRouter } from "next/navigation"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 
 // Icons
 import {
@@ -14,7 +13,7 @@ import {
   MessageSquare,
   Camera,
   Mic,
-  type Icon as LucideIcon,
+  type LucideIcon,
 } from "lucide-react"
 
 // Config
