@@ -57,7 +57,7 @@ export default function InterviewPage() {
     async function setupCamera() {
       setPermissionError(null)
       try {
-        if (!navigator.mediaDevices?.getUserMedia) {
+          if (!navigator.mediaDevices?.getUserMedia) {
           setPermissionError(interviewText.errors.noMediaSupport)
           return
         }
@@ -106,58 +106,30 @@ export default function InterviewPage() {
         connectionType: "webrtc",
       })
     } catch (error) {
-      let message = interviewText.errors.startInterviewFailed
+       let message = interviewText.errors.startInterviewFailed
       if (error instanceof Error) message = error.message
       setConnectionError(message)
       setConnecting(false)
     }
   }
 
-  const sendTranscriptToDirectus = async (): Promise<string | null> => {
-    if (transcript.length === 0) return null
-    const url = `${process.env.NEXT_PUBLIC_DIRECTUS_URL}/items/development_collection`
-    const token = process.env.NEXT_PUBLIC_DIRECTUS_TOKEN
-    if (!token) {
-      console.error(interviewText.errors.missingToken)
-      return null
-    }
-    const payload = {
-      transcript,
-      application_id: applicationId || null,
-      created_at: new Date().toISOString(),
-    }
-    try {
-      const response = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(payload),
-      })
-      if (!response.ok) {
-        console.error("Fehler beim Speichern in Directus:", await response.text())
-        return null
-      }
-      const data = await response.json()
-      return data?.data?.id ?? null
-    } catch (err) {
-      console.error("Netzwerkfehler beim Senden an Directus:", err)
-      return null
-    }
-  }
-
   const endInterview = async () => {
     await conversation.endSession()
-    const newRecordId = await sendTranscriptToDirectus()
-    const params = new URLSearchParams(searchParams)
-    if (newRecordId) params.set("recordId", String(newRecordId))
-    router.push(`/completion?${params.toString()}`)
-    fetch("/api/analyze-transcript", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ transcript, applicationId, recordId: newRecordId }),
-    })
+    try {
+      const res = await fetch("/api/analyze-transcript", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ transcript, applicationId }),
+      })
+      const data = await res.json()
+      const params = new URLSearchParams(searchParams)
+      if (data?.sessionId) params.set("sessionId", String(data.sessionId))
+      router.push(`/completion?${params.toString()}`)
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err)
+      setConnectionError(message)
+      router.push(`/completion?${new URLSearchParams(searchParams).toString()}`)
+    }
   }
 
   return (
@@ -167,7 +139,7 @@ export default function InterviewPage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-5">
               <div className="w-16 h-16 bg-brand rounded-lg flex items-center justify-center">
-                <Image src="/impactfactory_logo.png" alt="Impact Factory Logo" width={48} height={48} />
+                <Image src="/impactfactory_logo.png" alt="Maya El Tal Coaching Logo" width={48} height={48} />
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-gray-900">{interviewText.header.title}</h1>
@@ -216,9 +188,9 @@ export default function InterviewPage() {
                       <div className="w-full h-full flex items-center justify-center bg-gray-100">
                         <div className="text-center text-gray-500">
                           <User className="w-10 h-10 mx-auto mb-2" />
-                          <p className="font-medium">
-                            {!hasPermissions ? interviewText.video.cameraRequired : interviewText.video.cameraOff}
-                          </p>
+                           <p className="font-medium">
+                             {!hasPermissions ? interviewText.video.cameraRequired : interviewText.video.cameraOff}
+                           </p>
                         </div>
                       </div>
                     )}

@@ -13,81 +13,74 @@ export type Step = {
 
 const startText = {
   header: {
-    logoAlt: "Impact Factory Logo",
-    title: "Impact Factory",
-    subtitle: "Bewerbungsprozess für den Accelerator",
+    logoAlt: "Maya El Tal Coaching Logo",
+    title: "Leadership Coaching with Maya El Tal",
+    subtitle: "Neuroscience- and CBT-informed coaching session",
   },
 
   welcomeCard: {
-    title: "Willkommen beim Bewerbungsprozess der Impact Factory",
+    title: "Welcome to the leadership coaching session",
     description:
-      "Vielen Dank für Ihr Interesse an unserem Accelerator-Programm.",
+      "Designed for managers navigating change and team challenges.",
     paragraph:
-      "Unser Bewerbungsprozess ist darauf ausgelegt, die Reife Ihres Startups in drei Schlüsseldimensionen zu verstehen: Technologie, Team & Organisation und Impact. Der nächste Schritt ist ein KI-gestütztes Gespräch, das die Reife und das Potenzial Ihres Startups bewerten wird.",
+      "The session follows three phases: Exploration & Introspection, Practice & Cognitive Reframing, and Action Planning & Commitment. The AI coach is inspired by Maya El Tal’s methodology: active listening, responsibility, and concrete implementation.",
     infoBox: {
-      title: "Was Sie erwartet:",
+      title: "What to expect:",
       bullets: [
-        "15-20-minütiges Gespräch mit unserem KI-Interviewer",
-        "Fragen zu Ihrem Team, Ihrer Technologie und Ihren Impact-Zielen",
-        "Ein natürliches Gespräch – Sie müssen keine spezifischen Antworten vorbereiten",
-        "Technische Voraussetzungen: funktionierende Kamera und Mikrofon",
+        "Duration: 30–45 minutes",
+        "Focus: Emotional Intelligence, Communication, Reframing (CBT)",
+        "Role-play for feedback, conflict resolution, motivation",
+        "Outcome: specific next steps and a mini action plan",
       ],
     },
   },
 
   stepsCard: {
-    title: "Bewerbungsfortschritt",
-    description: "Verfolgen Sie Ihren Fortschritt im Bewerbungsprozess",
+    title: "Your progress",
+    description: "How the session works",
     steps: <Step[]>[
       {
         id: 1,
-        title: "Typeform-Umfrage",
-        description: "Grundlegende Informationen und Firmendetails",
+        title: "Prepare",
+        description: "Tech check and focus",
         status: "completed",
         icon: "CheckCircle",
       },
       {
         id: 2,
-        title: "Interview-Vorbereitung",
-        description: "Richtlinien prüfen und auf Ihr Gespräch vorbereiten",
+        title: "Coaching session",
+        description: "Phases: Exploration → Practice → Action plan",
         status: "current",
         icon: "User",
       },
       {
         id: 3,
-        title: "Voice-Agent-Interview",
-        description: "KI-gestütztes Gespräch über Ihr Startup",
+        title: "Reflection report",
+        description: "Get scores, recommendations, and an action plan",
         status: "pending",
         icon: "MessageSquare",
-      },
-      {
-        id: 4,
-        title: "Einreichung abgeschlossen",
-        description: "Überprüfung und Bestätigung",
-        status: "pending",
-        icon: "CheckCircle",
       },
     ],
   },
 
   techCheckCard: {
-    title: "Technische Voraussetzungen",
-    description: "Bitte stellen Sie sicher, dass Ihr Gerät diese Anforderungen erfüllt",
+    title: "Technical requirements",
+    description: "Make sure your device meets these requirements",
     camera: {
-      title: "Kamerazugriff",
-      note: "Erforderlich",
+      title: "Camera access",
+      note: "Required",
     },
     mic: {
-      title: "Mikrofonzugriff",
-      note: "Erforderlich",
+      title: "Microphone access",
+      note: "Required",
     },
-    hint: "Hinweis: Sie werden aufgefordert, den Zugriff zu erlauben, wenn Sie das Interview starten.",
+    hint: "You will be prompted to grant access when you start.",
   },
 
   buttons: {
-    continue: "Weiter zur Vorbereitung",
-    help: "Benötigen Sie Hilfe?",
-    helpEmail: "support@impactfactory.de",
+    continue: "Continue to preparation",
+    help: "Need help?",
+    helpEmail: "support@mayaeltal.org",
   },
 };
 

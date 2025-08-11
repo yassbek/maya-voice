@@ -4,18 +4,25 @@ import { createDirectus, rest, staticToken } from "@directus/sdk";
 
 // Definiert das Schema für Typsicherheit
 type Schema = {
-  development_collection: {
+  coaching_sessions: {
     id: string;
-    bewertung_1: number;
-    bewertung_2: number;
-    bewertung_3: number;
-    bewertung_4: number;
-    bewertung_5: number;
-    bewertung_6: number;
-    ai_verbesserung_1: object;
-    ai_verbesserung_2: object;
-    ai_verbesserung_3: object;
-    transcript: object;
+    // Scores (1-5)
+    score_active_listening_empathy: number;
+    score_self_awareness_reflection: number;
+    score_goal_orientation_solution_focus: number;
+    score_communication_feedback: number;
+    score_emotional_intelligence: number;
+    score_openness_growth_mindset: number;
+    score_cbt_neuroscience_application: number;
+    score_team_building_leadership: number;
+    score_confidence_motivation: number;
+    // Arrays of strings
+    recommendations: string[];
+    action_plan: string[];
+    // Raw transcript (array of messages or text)
+    transcript: unknown;
+    created_at?: string;
+    application_id?: string | null;
   }[];
 };
 
@@ -23,7 +30,7 @@ const directusUrl = process.env.DIRECTUS_URL;
 const directusToken = process.env.DIRECTUS_STATIC_TOKEN;
 
 if (!directusUrl || !directusToken) {
-  throw new Error("Directus URL oder Token fehlen in .env.local");
+  throw new Error("Missing env vars: set DIRECTUS_URL and DIRECTUS_STATIC_TOKEN in .env.local");
 }
 
 export const directus = createDirectus<Schema>(directusUrl)

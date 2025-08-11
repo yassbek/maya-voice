@@ -14,8 +14,8 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Impact Factory Accelerator",
-  description: "Impact Factory Accelerator",
+  title: "Leadership Coaching – Maya El Tal",
+  description: "Neuroscience- und CBT-informiertes Leadership-Coaching mit KI-Unterstützung.",
 };
 
 export default function RootLayout({

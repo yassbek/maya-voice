@@ -5,29 +5,29 @@ import { directus } from '@/lib/directus'; // Wir importieren wieder unseren Dir
 import { readItem } from '@directus/sdk';
 
 export async function GET(req: NextRequest) {
-  // Wir lesen die ID der Bewerbung aus der URL (z.B. /api/get-response-data?id=123)
+  // Wir lesen die ID aus der URL (z.B. /api/get-response-data?id=123)
   const { searchParams } = new URL(req.url);
-  const applicationId = searchParams.get('id');
+  const sessionId = searchParams.get('id');
 
   // Wenn keine ID mitgegeben wurde, senden wir einen Fehler.
-  if (!applicationId) {
-    return NextResponse.json({ message: 'Bewerbungs-ID fehlt' }, { status: 400 });
+  if (!sessionId) {
+    return NextResponse.json({ message: 'Session-ID fehlt' }, { status: 400 });
   }
 
   try {
     // Wir nutzen die `readItem` Funktion vom Directus SDK, um den spezifischen
-    // Eintrag aus unserer 'development_collection' zu holen.
-    const applicationData = await directus.request(
-      readItem('development_collection', applicationId)
+    // Eintrag aus unserer 'coaching_sessions' zu holen.
+    const sessionData = await directus.request(
+      readItem('coaching_sessions', sessionId)
     );
 
     // Wenn Directus für diese ID nichts findet, geben wir einen 404-Fehler zurück.
-    if (!applicationData) {
-        return NextResponse.json({ message: 'Bewerbung nicht gefunden' }, { status: 404 });
+    if (!sessionData) {
+        return NextResponse.json({ message: 'Session nicht gefunden' }, { status: 404 });
     }
 
     // Bei Erfolg senden wir die gefundenen Daten zurück an das Frontend.
-    return NextResponse.json(applicationData, { status: 200 });
+    return NextResponse.json(sessionData, { status: 200 });
 
   } catch (error: any) {
     console.error("Fehler beim Abrufen der Bewerbungsdaten:", error);

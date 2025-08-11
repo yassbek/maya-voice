@@ -23,13 +23,12 @@ export async function POST(req: NextRequest) {
       transcript,
     } = body;
 
-    // Optional: Validierung, um sicherzustellen, dass alle Felder vorhanden sind
+    // Optional validation
     if (!transcript || bewertung_1 === undefined) {
-       return NextResponse.json({ message: 'Fehlende Daten im Request-Body' }, { status: 400 });
+       return NextResponse.json({ message: 'Missing data in request body' }, { status: 400 });
     }
 
-    // 2. Sende die Daten direkt an Directus
-    // Kein mühsames Transformieren mehr. Die Daten passen perfekt zum Schema.
+    // 2. Send data to Directus
     const newApplication = await directus.request(
         createItem('development_collection', {
             bewertung_1,
@@ -45,19 +44,19 @@ export async function POST(req: NextRequest) {
         })
     );
 
-    // 3. Gib die ID des neuen Eintrags an das Frontend zurück
+    // 3. Return the created item id
     return NextResponse.json(
       {
-        message: 'Anwendung erfolgreich in Directus erstellt',
+        message: 'Item created in Directus',
         applicationId: newApplication.id, // Die ID aus der Directus-Antwort
       },
       { status: 201 } // 201 "Created" ist der korrekte Statuscode
     );
 
   } catch (error: any) {
-    console.error("Fehler in /api/create-application:", error);
-    // Detailliertere Fehlermeldung für die Entwicklung
-    const errorMessage = error.errors?.[0]?.message || 'Interner Serverfehler';
+    console.error("Error in /api/create-application:", error);
+    // More detailed dev message
+    const errorMessage = error.errors?.[0]?.message || 'Internal server error';
     return NextResponse.json({ message: errorMessage }, { status: 500 });
   }
 }

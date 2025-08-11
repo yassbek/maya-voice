@@ -10,72 +10,72 @@ export type NextStep = {
 
 const completionText = {
   header: {
-    logoAlt: "Impact Factory Logo",
-    title: "Bewerbung Abgeschlossen",
-    subtitle: "Vielen Dank für deine Einreichung",
-    stepBadge: "Schritt 4 von 4 - Abgeschlossen",
+    logoAlt: "Maya El Tal Coaching Logo",
+    title: "Coaching completed",
+    subtitle: "Thank you for participating",
+    stepBadge: "Completed",
   },
 
   success: {
-    title: "Erfolgreich eingereicht!",
+    title: "Well done!",
     description:
-      "Deine Bewerbung für den Impact Factory Accelerator wurde erfolgreich übermittelt. Unser Team wird dein Interview prüfen und sich bald bei dir melden.",
-    animationDelayMs: 300, // wann die Success-Animation einspringt
+      "Your coaching session is complete. You will now receive a report with scores, 3 recommendations, and an action plan.",
+    animationDelayMs: 300,
   },
 
   nextStepsCard: {
-    title: "Wie geht es weiter?",
-    description: "Das kannst du in den nächsten Wochen erwarten.",
+    title: "What’s next?",
+    description: "Apply the session insights in your daily work.",
     steps: <NextStep[]>[
       {
         icon: "Clock",
-        title: "Prüfung der Bewerbung",
-        description: "Unser Team prüft dein Interview und deine Unterlagen.",
-        timeframe: "3-5 Werktage",
+        title: "Schedule reflection",
+        description: "Block 10 minutes to reflect on your session.",
+        timeframe: "Today",
       },
       {
         icon: "Mail",
-        title: "Erstes Feedback",
-        description: "Du erhältst eine erste Rückmeldung zu deinem Readiness Assessment.",
-        timeframe: "ca. 1 Woche",
+        title: "Receive report",
+        description: "Get scores, recommendations, and your action plan.",
+        timeframe: "A few minutes",
       },
       {
         icon: "CheckCircle",
-        title: "Entscheidung",
-        description: "Finale Entscheidung über die Aufnahme in den Accelerator.",
-        timeframe: "ca. 2 Wochen",
+        title: "Start micro-experiments",
+        description: "Run 1–2 small behavior experiments with your team.",
+        timeframe: "This week",
       },
       {
         icon: "Calendar",
-        title: "Programmstart",
-        description: "Bei einer Zusage beginnt deine Reise im Accelerator.",
-        timeframe: "Nächster Jahrgang",
+        title: "Set up check-ins",
+        description: "Establish 15-minute team check-ins for learning loops.",
+        timeframe: "From next week",
       },
     ],
   },
 
   summaryCard: {
-    title: "Interview-Zusammenfassung",
-    description: "Dein Gespräch wurde aufgezeichnet und wird nun analysiert.",
+    title: "Coaching summary",
+    description: "Your conversation is being analyzed. You’ll receive scores and an action plan.",
     sections: {
-      tech: { title: "Technologie-Reife" },
-      team: { title: "Team & Organisation" },
-      impact: { title: "Impact-Reife" },
+      tech: { title: "Self-awareness" },
+      team: { title: "Communication & feedback" },
+      impact: { title: "Goals & execution" },
     },
   },
 
   buttons: {
-    dashboard: "Zurück zum Dashboard",
-    contact: "Kontakt aufnehmen",
+    dashboard: "Back to home",
+    contact: "Contact",
   },
 
   contact: {
-    email: "applications@impactfactory.de",
+    email: "support@mayaeltal.org",
   },
 
   footer: {
-    prefix: "Bewerbung eingereicht am",
-    locale: "de-DE",
+    prefix: "Session completed on",
+    locale: "en-US",
     // Optional: DateTimeFormat-Options – passe gern an
     dateFormat: <Intl.DateTimeFormatOptions>{
       year: "numeric",
@@ -89,7 +89,7 @@ const completionText = {
     scriptId: "elevenlabs-convai-script",
     scriptSrc: "https://unpkg.com/@elevenlabs/convai-widget-embed",
     widgetContainerId: "elevenlabs-convai-widget-container",
-    agentId: "UJcaKStMEPpXpzy9Uj5d", // hier zentral ändern
+    agentId: "UJcaKStMEPpXpzy9Uj5d",
   },
 };
 

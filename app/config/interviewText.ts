@@ -1,21 +1,21 @@
 // config/interviewText.ts
 const interviewText = {
     header: {
-      title: "KI-gestütztes Interview",
-      subtitle: "Readiness Assessment",
-      stepBadge: "Schritt 3 von 4",
+      title: "Leadership coaching with AI coach",
+      subtitle: "Inspired by Maya El Tal: EI, CBT & neuroscience",
+      stepBadge: "Step 3 of 3",
     },
     status: {
       live: "● Live",
       offline: "○ Offline",
     },
     intro: {
-      connectedTitle: "Interview läuft",
+      connectedTitle: "Coaching in progress",
       connectedDescription:
-        "Du bist jetzt mit unserem KI-Interviewer verbunden. Sprich natürlich und beantworte die Fragen.",
-      disconnectedTitle: "Bereit für dein Interview",
+        "You’re connected to the AI coach. Speak freely — we’ll practice active listening, reframing, and plan concrete steps.",
+      disconnectedTitle: "Ready for your coaching",
       disconnectedDescription:
-        "Klicke auf 'Interview starten', wenn du bereit für das Gespräch mit unserem KI-Interviewer bist.",
+        "Click 'Start coaching' when you are ready.",
     },
     video: {
       youLabel: "Du",
@@ -23,21 +23,21 @@ const interviewText = {
       cameraOff: "Kamera aus",
     },
     aiAgent: {
-      name: "KI Interviewer",
-      org: "Impact Factory",
-      label: "KI Agent",
+      name: "AI Coach",
+      org: "Maya El Tal",
+      label: "Leadership Coach",
     },
     buttons: {
-      start: "Interview starten",
-      connecting: "Verbinde...",
-      end: "Interview beenden",
+      start: "Start coaching",
+      connecting: "Connecting...",
+      end: "End coaching",
     },
     errors: {
-      noMediaSupport: "Kamera/Mikrofon wird nicht unterstützt.",
-      permissionRequired: "Kamera-/Mikrofonberechtigungen erforderlich.",
-      startInterviewFailed: "Interview konnte nicht gestartet werden.",
-      missingPermissions: "Berechtigungen sind erforderlich.",
-      missingToken: "Directus Fehler: Token fehlt.",
+      noMediaSupport: "Camera/Microphone not supported.",
+      permissionRequired: "Camera/Microphone permissions required.",
+      startInterviewFailed: "Failed to start coaching session.",
+      missingPermissions: "Permissions are required.",
+      missingToken: "Directus error: token missing.",
     },
   }
   

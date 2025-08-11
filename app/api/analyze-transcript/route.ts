@@ -14,11 +14,11 @@ export async function POST(req: NextRequest) {
     const { transcript } = body;
 
     if (!transcript) {
-      return NextResponse.json({ message: 'Transkript fehlt' }, { status: 400 });
+      return NextResponse.json({ message: 'Transcript is missing' }, { status: 400 });
     }
 
     const model = genAI.getGenerativeModel({ model: 'gemini-1.5-pro-latest' });
-    const prompt = `${systemPrompt}\n\nInterview-Transkript:\n${transcript}`;
+    const prompt = `${systemPrompt}\n\nCoaching transcript:\n${transcript}`;
 
     const result = await model.generateContent(prompt);
     const response = await result.response;
@@ -26,32 +26,39 @@ export async function POST(req: NextRequest) {
 
     text = text.replace(/```json/g, '').replace(/```/g, '').trim();
     const parsedResponse = JSON.parse(text);
-    const { bewertung, verbesserungen } = parsedResponse;
-    
+    const { scores, recommendations, action_plan } = parsedResponse;
+
     const newApplication = await directus.request(
-      createItem('development_collection', {
-        bewertung_1: bewertung.problem,
-        bewertung_2: bewertung.loesung,
-        bewertung_3: bewertung.markt,
-        bewertung_4: bewertung.team,
-        bewertung_5: bewertung.traction,
-        bewertung_6: bewertung.timing,
-        ai_verbesserung_1: { vorschlag: verbesserungen[0] },
-        ai_verbesserung_2: { vorschlag: verbesserungen[1] },
-        ai_verbesserung_3: { vorschlag: verbesserungen[2] },
-        transcript: { text: transcript },
+      createItem('coaching_sessions', {
+        // Persist detailed scoring aligned with coaching rubric
+        score_active_listening_empathy: scores.active_listening_empathy,
+        score_self_awareness_reflection: scores.self_awareness_reflection,
+        score_goal_orientation_solution_focus: scores.goal_orientation_solution_focus,
+        score_communication_feedback: scores.communication_feedback,
+        score_emotional_intelligence: scores.emotional_intelligence,
+        score_openness_growth_mindset: scores.openness_growth_mindset,
+        score_cbt_neuroscience_application: scores.cbt_neuroscience_application,
+        score_team_building_leadership: scores.team_building_leadership,
+        score_confidence_motivation: scores.confidence_motivation,
+
+        // Store structured recommendations and action plan
+        recommendations,
+        action_plan,
+
+        // Raw transcript for traceability
+        transcript,
       })
     );
 
     return NextResponse.json(
-      { success: true, applicationId: newApplication.id },
+      { success: true, sessionId: newApplication.id },
       { status: 201 }
     );
 
   } catch (error: any) {
-    console.error("Fehler in /api/analyze-transcript:", error);
+    console.error("Error in /api/analyze-transcript:", error);
     return NextResponse.json(
-      { message: `Interner Serverfehler: ${error.message}` },
+      { message: `Internal server error: ${error.message}` },
       { status: 500 }
     );
   }
