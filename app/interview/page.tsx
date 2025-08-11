@@ -102,7 +102,7 @@ export default function InterviewPage() {
     setConnecting(true)
     try {
       await conversation.startSession({
-        agentId: "nIUEIdEBk48Ul9rgT1Fp",
+        agentId: "agent_3601k2cmmhcse4mr9czhkt10h0n8",
         connectionType: "webrtc",
       })
     } catch (error) {
